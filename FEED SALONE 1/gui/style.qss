@@ -1,0 +1,84 @@
+/* Feed Salone - green theme (#1E7A34) */
+QWidget {
+    background-color: #ffffff;
+    color: #1f2933;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+}
+QLabel { background: transparent; }
+QLabel#appTitle  { font-size: 28px; font-weight: 700; color: #1E7A34; }
+QLabel#pageTitle { font-size: 20px; font-weight: 600; color: #1E7A34; }
+QLabel#subtitle  { color: #5f6c7b; font-size: 15px; }
+
+/* Cards */
+QFrame#card {
+    background-color: #f1f8f2;
+    border: 1px solid #d3e8d7;
+    border-radius: 14px;
+}
+QLabel#cardValue { font-size: 32px; font-weight: 700; color: #1E7A34; }
+QLabel#cardTitle { color: #5f6c7b; font-size: 14px; }
+
+/* Tabs */
+QTabWidget::pane { border: none; }
+QTabBar::tab {
+    padding: 10px 24px;
+    margin: 6px 6px 6px 0;
+    border-radius: 10px;
+    background-color: #eef5ef;
+    color: #2d4a35;
+}
+QTabBar::tab:selected { background-color: #1E7A34; color: #ffffff; }
+QTabBar::tab:hover:!selected { background-color: #dcebdf; }
+
+/* Inputs */
+QLineEdit, QComboBox, QDateEdit, QDoubleSpinBox {
+    padding: 8px 10px;
+    border: 1px solid #c9dccd;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QDoubleSpinBox:focus {
+    border: 1px solid #1E7A34;
+}
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    border: 1px solid #c9dccd;
+    selection-background-color: #1E7A34;
+    selection-color: #ffffff;
+}
+
+/* Buttons */
+QPushButton {
+    background-color: #1E7A34;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 22px;
+    font-weight: 600;
+}
+QPushButton:hover   { background-color: #17622a; }
+QPushButton:pressed { background-color: #114a20; }
+QPushButton:disabled { background-color: #a9c7b0; }
+QPushButton#secondary { background-color: #e6f1e8; color: #1E7A34; }
+QPushButton#secondary:hover { background-color: #d3e8d7; }
+QPushButton#danger { background-color: #c0392b; }
+QPushButton#danger:hover { background-color: #a22f23; }
+
+/* Table */
+QTableWidget {
+    border: 1px solid #d3e8d7;
+    border-radius: 10px;
+    gridline-color: #e4efe6;
+    alternate-background-color: #f6fbf7;
+    selection-background-color: #cfe8d5;
+    selection-color: #1f2933;
+}
+QHeaderView::section {
+    background-color: #1E7A34;
+    color: #ffffff;
+    padding: 8px;
+    border: none;
+    font-weight: 600;
+}
+QStatusBar { color: #5f6c7b; }

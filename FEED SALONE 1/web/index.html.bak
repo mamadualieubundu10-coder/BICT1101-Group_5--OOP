@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed Salone - Crop Yield System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="brand">Feed Salone</div>
+    <nav>
+      <a href="#stats">Stats</a>
+      <a href="#farmers">Farmers</a>
+      <a href="#harvests">Harvests</a>
+      <span id="live" class="live off">○ Connecting...</span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Crop Yield System</p>
+    <h1>Tracking harvests,<br>growing food security.</h1>
+    <p class="lead">Register farmers, record harvests and see yields across
+      Freetown, Bo, Kenema, Makeni and Kono in one simple system.</p>
+    <div class="actions">
+      <a class="btn" href="#farmers">Meet the farmers</a>
+      <a class="btn btn-ghost" href="#stats">See the numbers</a>
+    </div>
+  </section>
+
+  <section id="stats" class="section">
+    <h2>Our numbers</h2>
+    <div class="stats">
+      <div class="stat"><span class="num" id="stat-farmers">-</span><span class="label">Farmers registered</span></div>
+      <div class="stat"><span class="num" id="stat-districts">-</span><span class="label">Districts covered</span></div>
+      <div class="stat"><span class="num" id="stat-kg">-</span><span class="label">Kilograms harvested</span></div>
+      <div class="stat"><span class="num" id="stat-crops">-</span><span class="label">Crops tracked</span></div>
+    </div>
+  </section>
+
+  <section id="farmers" class="section alt">
+    <h2>Farmers</h2>
+
+    <form id="farmer-form" class="panel">
+      <h3 id="farmer-form-title">Register a farmer</h3>
+      <div class="form-grid">
+        <label>Name <input id="f-name" required maxlength="100" placeholder="Full name"></label>
+        <label>District <select id="f-district"></select></label>
+        <label>Phone <input id="f-phone" required placeholder="+23276123456 or 076123456"></label>
+        <label>Crop <select id="f-crop"></select></label>
+        <label>Planting date <input id="f-planting" type="date" required></label>
+      </div>
+      <div class="form-actions">
+        <button class="btn-solid" id="farmer-submit" type="submit">Save Farmer</button>
+        <button class="btn-light" id="farmer-cancel" type="button" hidden>Cancel edit</button>
+      </div>
+    </form>
+
+    <div id="farmer-cards" class="cards"><p class="empty">Loading farmers...</p></div>
+  </section>
+
+  <section id="harvests" class="section">
+    <h2>Harvests</h2>
+
+    <form id="harvest-form" class="panel">
+      <h3 id="harvest-form-title">Record a harvest</h3>
+      <div class="form-grid">
+        <label class="wide">Farmer and crop <select id="h-crop"></select></label>
+        <label>Yield (kg) <input id="h-yield" type="number" min="0.01" step="0.01" required></label>
+        <label>Harvest date <input id="h-date" type="date" required></label>
+      </div>
+      <div class="form-actions">
+        <button class="btn-solid" id="harvest-submit" type="submit">Save Harvest</button>
+        <button class="btn-light" id="harvest-cancel" type="button" hidden>Cancel edit</button>
+      </div>
+    </form>
+
+    <div class="toolbar">
+      <input id="h-search" type="search" placeholder="Search farmer, crop or date...">
+      <select id="h-district"></select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Farmer</th><th>District</th><th>Crop</th><th>Yield (kg)</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="harvest-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>PROG211 Group Project &middot; Data comes live from PostgreSQL</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
